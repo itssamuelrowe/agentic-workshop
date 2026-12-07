@@ -37,7 +37,7 @@ def gemini_api_key() -> str:
 
 def gemini_url() -> str:
     # The model name can be changed in .env without editing this file.
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     return (f"https://generativelanguage.googleapis.com/v1beta/"
             f"models/{model}:generateContent")
 

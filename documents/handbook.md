@@ -2,11 +2,11 @@
 
 # **Indian Institute of Technology Indore Faculty Handbook** 
 
-#### Disclaimer
+## Disclaimer
 
 The book may be used only as a handbook to appraise you with the rules and regulations followed at the Institute. The information in this handbook represents guidelines only. The rules, regulations and amount specified in this book are liable to change and it is not mandatory to carry out any amendment to this book every time any changes occur. At no point, the content of this book can be quoted as the rule and absolve the responsibility of the readers to be abreast with latest rule in force. 
 
-###### Director’s Message
+## Director’s Message
 
 I want to thank and congratulate each one of you for your contribution and support to IIT Indore since its inception. I firmly believe that the Institute has certainly carved a niche for itself and is poised to scale even greater heights in the near future. On the research front, I complement IIT Indore for excelling very well. At the same time, I urge you to spare some time to look into the difficulties faced by the country, local people, workers and farmers, the ones at the bottom of the pyramid, especially in and around the city of Indore and the state of Madhya Pradesh, where we are situated. Some of the areas which need R&D are health-care system, climate change, 
 
@@ -14,7 +14,7 @@ energy and natural resources management. Most of the problems in this domain are
 
 Prof. Suhas S. Joshi Director IIT Indore 
 
-###### Message from Dean, Faculty Affairs
+## Message from Dean, Faculty Affairs
 
 At the outset let me extend my arms to welcome you to IIT Indore, an Institute of national importance. You are going to become a member of one of the fastest evolving IITs in the globe today. It is with great pride that we assure you of only the best in services and facilities rendered to you during your tenure as a faculty in this institution. 
 
@@ -26,7 +26,7 @@ We hope that this handbook will be instrumental towards making your stay at IIT 
 
 **Dean of Faculty Affairs** 
 
-###### **Contents** 
+## **Contents** 
 
 |1|The City - Indore|1|
 |---|---|---|
