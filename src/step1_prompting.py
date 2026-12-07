@@ -36,6 +36,8 @@ GROUNDING:
 
 TOOLS:
 - Use search_policy for questions about university documents.
+- Use get_attendance_record to fetch a student's classes held and attended
+  when the user gives a roll number and course code.
 - Use calculate_attendance for attendance calculations.
 - Use calculate_marks for marks calculations.
 - For a question requiring both policy and calculation, use both tools.

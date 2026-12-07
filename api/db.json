@@ -1,0 +1,617 @@
+{
+  "students": [
+    {
+      "id": "CS23B001",
+      "name": "Aarav Sharma",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B002",
+      "name": "Ananya Reddy",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B003",
+      "name": "Rohan Patil",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B004",
+      "name": "Priya Nair",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B005",
+      "name": "Karthik Subramanian",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B006",
+      "name": "Sneha Gupta",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B007",
+      "name": "Mohammed Faiz",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B008",
+      "name": "Divya Menon",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B009",
+      "name": "Arjun Singh",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B010",
+      "name": "Ishita Banerjee",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B011",
+      "name": "Vikram Chauhan",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    },
+    {
+      "id": "CS23B012",
+      "name": "Lakshmi Pillai",
+      "program": "B.Tech Computer Science",
+      "semester": 4
+    }
+  ],
+  "courses": [
+    {
+      "id": "CS201",
+      "name": "Data Structures",
+      "instructor": "Dr. Meena Iyer",
+      "semester": "Jan-Apr 2025"
+    },
+    {
+      "id": "CS204",
+      "name": "Database Management Systems",
+      "instructor": "Dr. Rakesh Verma",
+      "semester": "Jan-Apr 2025"
+    },
+    {
+      "id": "MA203",
+      "name": "Probability and Statistics",
+      "instructor": "Dr. Anita Joshi",
+      "semester": "Jan-Apr 2025"
+    }
+  ],
+  "attendance": [
+    {
+      "id": 1,
+      "studentId": "CS23B001",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 18,
+      "absentDates": [
+        "2025-01-06",
+        "2025-01-10",
+        "2025-01-17",
+        "2025-02-10",
+        "2025-02-12",
+        "2025-02-14",
+        "2025-02-21"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 2,
+      "studentId": "CS23B001",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 13,
+      "absentDates": [
+        "2025-01-09",
+        "2025-01-14",
+        "2025-01-28",
+        "2025-01-30",
+        "2025-02-18"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 3,
+      "studentId": "CS23B001",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 18,
+      "absentDates": [
+        "2025-01-27",
+        "2025-02-17"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 4,
+      "studentId": "CS23B002",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 25,
+      "absentDates": [],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 5,
+      "studentId": "CS23B002",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 16,
+      "absentDates": [
+        "2025-01-07",
+        "2025-01-09"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 6,
+      "studentId": "CS23B002",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 17,
+      "absentDates": [
+        "2025-01-06",
+        "2025-01-27",
+        "2025-01-30"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 7,
+      "studentId": "CS23B003",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 19,
+      "absentDates": [
+        "2025-01-06",
+        "2025-01-31",
+        "2025-02-03",
+        "2025-02-07",
+        "2025-02-12",
+        "2025-02-21"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 8,
+      "studentId": "CS23B003",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 17,
+      "absentDates": [
+        "2025-01-28"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 9,
+      "studentId": "CS23B003",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 15,
+      "absentDates": [
+        "2025-01-09",
+        "2025-01-16",
+        "2025-01-20",
+        "2025-01-30",
+        "2025-02-13"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 10,
+      "studentId": "CS23B004",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 22,
+      "absentDates": [
+        "2025-01-10",
+        "2025-02-07",
+        "2025-02-17"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 11,
+      "studentId": "CS23B004",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 14,
+      "absentDates": [
+        "2025-01-23",
+        "2025-02-04",
+        "2025-02-11",
+        "2025-02-25"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 12,
+      "studentId": "CS23B004",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 12,
+      "absentDates": [
+        "2025-01-06",
+        "2025-01-13",
+        "2025-01-16",
+        "2025-02-06",
+        "2025-02-10",
+        "2025-02-20",
+        "2025-03-06",
+        "2025-03-10"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 13,
+      "studentId": "CS23B005",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 14,
+      "absentDates": [
+        "2025-01-17",
+        "2025-01-22",
+        "2025-01-24",
+        "2025-01-27",
+        "2025-01-29",
+        "2025-01-31",
+        "2025-02-12",
+        "2025-02-14",
+        "2025-02-17",
+        "2025-02-19",
+        "2025-02-21"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 14,
+      "studentId": "CS23B005",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 17,
+      "absentDates": [
+        "2025-01-21"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 15,
+      "studentId": "CS23B005",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 16,
+      "absentDates": [
+        "2025-01-06",
+        "2025-01-20",
+        "2025-02-03",
+        "2025-03-10"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 16,
+      "studentId": "CS23B006",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 21,
+      "absentDates": [
+        "2025-01-31",
+        "2025-02-14",
+        "2025-02-19",
+        "2025-02-28"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 17,
+      "studentId": "CS23B006",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 16,
+      "absentDates": [
+        "2025-02-11",
+        "2025-02-18"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 18,
+      "studentId": "CS23B006",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 16,
+      "absentDates": [
+        "2025-01-06",
+        "2025-02-20",
+        "2025-03-03",
+        "2025-03-10"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 19,
+      "studentId": "CS23B007",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 20,
+      "absentDates": [
+        "2025-01-08",
+        "2025-01-15",
+        "2025-01-20",
+        "2025-02-21",
+        "2025-02-24"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 20,
+      "studentId": "CS23B007",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 12,
+      "absentDates": [
+        "2025-01-07",
+        "2025-01-09",
+        "2025-01-21",
+        "2025-01-28",
+        "2025-02-04",
+        "2025-02-06"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 21,
+      "studentId": "CS23B007",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 15,
+      "absentDates": [
+        "2025-01-20",
+        "2025-01-23",
+        "2025-01-30",
+        "2025-02-03",
+        "2025-02-10"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 22,
+      "studentId": "CS23B008",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 19,
+      "absentDates": [
+        "2025-01-15",
+        "2025-01-22",
+        "2025-01-31",
+        "2025-02-03",
+        "2025-02-07",
+        "2025-02-19"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 23,
+      "studentId": "CS23B008",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 14,
+      "absentDates": [
+        "2025-01-21",
+        "2025-01-30",
+        "2025-02-11",
+        "2025-03-04"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 24,
+      "studentId": "CS23B008",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 14,
+      "absentDates": [
+        "2025-01-06",
+        "2025-01-30",
+        "2025-02-13",
+        "2025-02-27",
+        "2025-03-06",
+        "2025-03-10"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 25,
+      "studentId": "CS23B009",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 18,
+      "absentDates": [
+        "2025-01-10",
+        "2025-01-15",
+        "2025-01-24",
+        "2025-01-27",
+        "2025-01-29",
+        "2025-02-10",
+        "2025-02-12"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 26,
+      "studentId": "CS23B009",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 12,
+      "absentDates": [
+        "2025-01-09",
+        "2025-01-23",
+        "2025-02-11",
+        "2025-02-18",
+        "2025-02-20",
+        "2025-03-06"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 27,
+      "studentId": "CS23B009",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 17,
+      "absentDates": [
+        "2025-01-16",
+        "2025-01-20",
+        "2025-02-03"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 28,
+      "studentId": "CS23B010",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 17,
+      "absentDates": [
+        "2025-01-10",
+        "2025-01-13",
+        "2025-01-15",
+        "2025-01-17",
+        "2025-02-10",
+        "2025-02-12",
+        "2025-02-21",
+        "2025-02-28"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 29,
+      "studentId": "CS23B010",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 15,
+      "absentDates": [
+        "2025-01-07",
+        "2025-01-09",
+        "2025-02-13"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 30,
+      "studentId": "CS23B010",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 19,
+      "absentDates": [
+        "2025-03-10"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 31,
+      "studentId": "CS23B011",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 18,
+      "absentDates": [
+        "2025-01-08",
+        "2025-01-20",
+        "2025-01-22",
+        "2025-01-24",
+        "2025-02-19",
+        "2025-02-24",
+        "2025-02-26"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 32,
+      "studentId": "CS23B011",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 13,
+      "absentDates": [
+        "2025-01-23",
+        "2025-02-04",
+        "2025-02-06",
+        "2025-02-11",
+        "2025-02-20"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 33,
+      "studentId": "CS23B011",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 16,
+      "absentDates": [
+        "2025-01-06",
+        "2025-01-09",
+        "2025-02-13",
+        "2025-02-24"
+      ],
+      "lastUpdated": "2025-03-13"
+    },
+    {
+      "id": 34,
+      "studentId": "CS23B012",
+      "courseCode": "CS201",
+      "classesHeld": 25,
+      "classesAttended": 16,
+      "absentDates": [
+        "2025-01-13",
+        "2025-01-15",
+        "2025-01-31",
+        "2025-02-03",
+        "2025-02-05",
+        "2025-02-19",
+        "2025-02-21",
+        "2025-02-26",
+        "2025-02-28"
+      ],
+      "lastUpdated": "2025-03-03"
+    },
+    {
+      "id": 35,
+      "studentId": "CS23B012",
+      "courseCode": "CS204",
+      "classesHeld": 18,
+      "classesAttended": 16,
+      "absentDates": [
+        "2025-01-14",
+        "2025-02-06"
+      ],
+      "lastUpdated": "2025-03-06"
+    },
+    {
+      "id": 36,
+      "studentId": "CS23B012",
+      "courseCode": "MA203",
+      "classesHeld": 20,
+      "classesAttended": 19,
+      "absentDates": [
+        "2025-02-20"
+      ],
+      "lastUpdated": "2025-03-13"
+    }
+  ]
+}

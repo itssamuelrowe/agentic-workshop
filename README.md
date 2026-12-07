@@ -5,6 +5,9 @@
 workshop/
 ├── .env.example        Template for your .env file
 ├── documents/          Markdown (.md) files to be indexed (handbook, syllabus, regulations)
+├── api/                Mock attendance API (json-server)
+│   ├── db.json         Students, courses and attendance records
+│   └── package.json
 ├── src/
 │   ├── step1_prompting.py     Module 1: prompts
 │   ├── step2_model.py         Module 2: Gemini call, structured output
@@ -19,6 +22,7 @@ workshop/
 ## Prerequisites
 - Python 3.11 or 3.12 (PyTorch may not support newer versions yet)
 - Docker Desktop or Docker Engine, to run Qdrant
+- Node.js 18 or newer, to run the mock attendance API
 - A Gemini API key
 - University policy PDFs (handbook, syllabus, examination regulations)
 
@@ -56,6 +60,26 @@ workshop/
 4. Put your Markdown (`.md`) files in the `documents/` folder. Step 3 reads `.md` files.
    (`assistant.py` still reads PDFs, until it is updated to match step 3.)
 
+## Attendance API (mock server)
+The attendance tool calls an HTTP API. We host a JSON file as that API with
+[json-server](https://github.com/typicode/json-server) (version 0.17.4).
+Open a **second terminal** and keep it running:
+```bash
+cd api
+npm install        # one time
+npm start          # serves http://localhost:3000
+```
+Try it in a browser or with curl:
+```bash
+curl "http://localhost:3000/attendance?studentId=CS23B001&courseCode=CS201"
+curl "http://localhost:3000/students"
+```
+The data has 12 students, 3 courses (CS201, CS204, MA203) and 36 attendance
+records in `api/db.json`. Some students are above 75%, some are borderline and
+some are short. For example, `CS23B001` has 18 of 25 classes in `CS201` (72%).
+The server reloads when you edit `db.json`. To use another address, set
+`ATTENDANCE_API_URL` in `.env`.
+
 ## Run
 Always run the commands from the project root (the `workshop` folder), not from
 inside `src`. The `documents/` folder is found relative to where you run.
@@ -68,11 +92,11 @@ python src/step2_model.py --classify "A student attended 18 of 25 classes. Does 
 python src/step3_embeddings.py --index     # Markdown files in documents/
 python src/step3_embeddings.py --search "What happens if a student misses an exam?"
 python src/step4_rag.py "What does the exam policy say about missed exams?"
-python src/step5_tools.py "A student attended 18 of 25 classes and the rule is 75 percent. Do they qualify?"
+python src/step5_tools.py "How many classes did CS23B001 attend in CS201, out of how many held?"   # needs the attendance API
 python src/step6_agent.py "Find the attendance rule in the examination regulations, calculate the attendance of a student who attended 18 of 25 classes, and tell me whether the student meets the requirement."
 ```
 Steps 3 to 6 need Qdrant running and the PDFs indexed. Steps 2, 4, 5 and 6 need
-the Gemini key.
+the Gemini key. Steps 5 and 6 also need the attendance API for roll-number questions.
 
 ### Final tool
 ```bash
@@ -90,7 +114,7 @@ python src/assistant.py --classify "A student attended 18 of 25 classes. Does th
 2. Foundation models: `gemini_request`, `gemini_text`, `structured_output_demo`
 3. Embeddings/vector DBs: `parse_pdf`, `chunk_text`, `embed_documents`, Qdrant REST functions
 4. RAG: `search_policy`, `format_context`, `answer_with_rag`
-5. Tools/function calling: attendance/marks functions and `FUNCTION_DECLARATIONS`
+5. Tools/function calling: `get_attendance_record` (API), attendance/marks functions and `FUNCTION_DECLARATIONS`
 6. Agent loop: `run_agent`
 7. Reliability/safety: grounding rules, tool allow-list, step limit, source review
 8. Wrap-up: discuss deployment, evaluation, privacy and human oversight
@@ -117,3 +141,10 @@ and index again:
 curl -X DELETE http://localhost:6333/collections/university_policies
 python src/step3_embeddings.py --index
 ```
+
+## Example agent question (uses all tools)
+```bash
+python src/step6_agent.py "What is the attendance of CS23B005 in CS201, and does it meet the attendance rule in the handbook?"
+```
+The agent fetches the record from the API, searches the policy for the rule,
+calculates the percentage, and then compares the two.

@@ -15,6 +15,7 @@ Each section below matches one module, and one step_*.py script:
 The tool can:
     - answer questions from the handbook, syllabus and examination rules,
     - cite the passage behind each answer,
+    - fetch a student's attendance from an API,
     - calculate attendance and marks,
     - say clearly when the answer is not in the documents.
 
@@ -108,6 +109,8 @@ GROUNDING:
 
 TOOLS:
 - Use search_policy for questions about university documents.
+- Use get_attendance_record to fetch a student's classes held and attended
+  when the user gives a roll number and course code.
 - Use calculate_attendance for attendance calculations.
 - Use calculate_marks for marks calculations.
 - For a question requiring both policy and calculation, use both tools.
@@ -544,6 +547,53 @@ def calculate_marks(obtained: float, maximum: float,
     }
 
 
+# ---------------------------------------------------------------------------
+# TOOL: FETCH ATTENDANCE FROM AN API
+# ---------------------------------------------------------------------------
+# Real attendance lives in a university system, not in the policy documents.
+# Here a small mock server (json-server, see the api/ folder) plays that role.
+# A tool can call any HTTP API in this way.
+def attendance_api_url() -> str:
+    # Read at the time of use, so that the value from .env is picked up.
+    return os.getenv("ATTENDANCE_API_URL", "http://localhost:3000")
+
+
+def get_attendance_record(student_id: str, course_code: str) -> dict[str, Any]:
+    """
+    Fetch the attendance of one student in one course from the API.
+
+    It returns the number of classes held and attended. These two numbers can
+    be given to calculate_attendance. The tool does not decide eligibility.
+    """
+    # json-server compares values exactly, so we clean the input first.
+    student_id = student_id.strip().upper()
+    course_code = course_code.strip().upper()
+
+    response = requests.get(
+        f"{attendance_api_url()}/attendance",
+        params={"studentId": student_id, "courseCode": course_code},
+        timeout=15,
+    )
+    response.raise_for_status()
+    records = response.json()
+
+    # An empty list means that no record matches. We say so clearly, instead of
+    # letting the model guess a number.
+    if not records:
+        return {"error": f"No attendance record found for student "
+                         f"'{student_id}' in course '{course_code}'."}
+
+    record = records[0]
+    return {
+        "student_id": record["studentId"],
+        "course_code": record["courseCode"],
+        "classes_held": record["classesHeld"],
+        "classes_attended": record["classesAttended"],
+        "absent_dates": record["absentDates"],
+        "last_updated": record["lastUpdated"],
+    }
+
+
 # The model cannot see our Python code. It reads only these descriptions to
 # decide which tool to use. So clear names and descriptions are important.
 FUNCTION_DECLARATIONS = [
@@ -558,6 +608,24 @@ FUNCTION_DECLARATIONS = [
                              "description": "The policy question to search for."}
             },
             "required": ["question"],
+        },
+    },
+    {
+        "name": "get_attendance_record",
+        "description": ("Fetch the classes held and classes attended for one "
+                        "student in one course from the attendance system. "
+                        "Use it when the user gives a roll number (such as "
+                        "CS23B001) and a course code (such as CS201) instead of "
+                        "the attendance numbers. Then use calculate_attendance."),
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "student_id": {"type": "STRING",
+                               "description": "Student roll number, e.g. CS23B001."},
+                "course_code": {"type": "STRING",
+                                "description": "Course code, e.g. CS201."},
+            },
+            "required": ["student_id", "course_code"],
         },
     },
     {
@@ -601,6 +669,8 @@ def execute_tool(name: str, arguments: dict[str, Any]) -> Any:
     """
     if name == "search_policy":
         return search_policy(**arguments)
+    if name == "get_attendance_record":
+        return get_attendance_record(**arguments)
     if name == "calculate_attendance":
         return calculate_attendance(**arguments)
     if name == "calculate_marks":
